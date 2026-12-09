@@ -1,0 +1,820 @@
+{
+ "title": "Side panel",
+ "kind": "panel",
+ "id": "panel",
+ "theme": {
+  "background": "#181818",
+  "surface": "#1f1f1f",
+  "text": "#cccccc",
+  "muted": "#9d9d9d",
+  "accent": "#4daafc",
+  "onAccent": "#ffffff",
+  "border": "#2b2b2b",
+  "radius": 3
+ },
+ "pages": [
+  "src/panel.ts"
+ ],
+ "screens": [
+  {
+   "id": "home",
+   "title": "Saved list",
+   "route": "no walkthrough running",
+   "about": "What the panel shows when nothing is playing: the two maps, the saved walkthroughs and the data flows.",
+   "code": [
+    {
+     "label": "List",
+     "path": "src/panel.ts",
+     "startLine": 570,
+     "endLine": 595,
+     "anchor": "if (!state) {"
+    },
+    {
+     "label": "Sends the lists to the page",
+     "path": "src/panel.ts",
+     "startLine": 178,
+     "endLine": 199,
+     "anchor": "private async post() {"
+    }
+   ],
+   "body": [
+    {
+     "type": "column",
+     "pad": 12,
+     "gap": 14,
+     "children": [
+      {
+       "type": "column",
+       "pad": 0,
+       "gap": 0,
+       "children": [
+        {
+         "type": "listitem",
+         "label": "System map",
+         "detail": "18 boxes · 19 arrows",
+         "pad": 6,
+         "about": "Opens the system map tab",
+         "to": "tabs/system-map",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 575,
+           "endLine": 578,
+           "anchor": "root.append(el('ul', { class: 'saved map' }, el('li', { title: 'Open the system map', onclick: () => vscode.postMessage({ type: 'openMap' }) },"
+          },
+          {
+           "label": "Opens the tab",
+           "path": "src/extension.ts",
+           "startLine": 815,
+           "endLine": 820,
+           "anchor": "async function openMap(folder = mapFolderFor(), tour = runningKey()) {"
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "label": "UI map",
+         "detail": "8 screens",
+         "pad": 6,
+         "about": "Opens this map",
+         "to": "tabs/ui-map",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 578,
+           "endLine": 581,
+           "anchor": "), ...(ui ? [el('li', { title: 'Open the UI map', onclick: () => vscode.postMessage({ type: 'openUi' }) },"
+          },
+          {
+           "label": "Opens the tab",
+           "path": "src/ui-map.ts",
+           "startLine": 166,
+           "endLine": 174,
+           "anchor": "async open(folder = this.host.folderFor(), screen?: { app: string; screen: string }) {"
+          },
+          {
+           "label": "Counts",
+           "path": "src/ui-map.ts",
+           "startLine": 266,
+           "endLine": 279,
+           "anchor": "private async refresh() {"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "label": "WALKTHROUGHS",
+         "size": "small",
+         "tone": "muted"
+        },
+        {
+         "type": "listitem",
+         "label": "How Clairvoyant works",
+         "detail": "From a tool call to the editor · 19 steps",
+         "pad": 6,
+         "to": "step",
+         "about": "Plays a saved walkthrough",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 583,
+           "endLine": 586,
+           "anchor": "el('li', { title: w.file, onclick: () => vscode.postMessage({ type: 'play', file: w.file }) },"
+          },
+          {
+           "label": "Reads the saved files",
+           "path": "src/walkthroughs.ts",
+           "startLine": 112,
+           "endLine": 135,
+           "anchor": "export async function list(): Promise<WalkthroughSummary[]> {"
+          },
+          {
+           "label": "Plays it",
+           "path": "src/extension.ts",
+           "startLine": 1015,
+           "endLine": 1024,
+           "anchor": "async function playSaved(name: string, index = 0) {"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "label": "DATA FLOWS",
+         "size": "small",
+         "tone": "muted"
+        },
+        {
+         "type": "listitem",
+         "label": "WindowEntry",
+         "detail": "How a window is found · 4 flows",
+         "pad": 6,
+         "to": "schema",
+         "about": "Opens a schema’s page",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 589,
+           "endLine": 592,
+           "anchor": "el('li', { title: f.file, onclick: () => vscode.postMessage({ type: 'openFlow', name: f.file }) },"
+          },
+          {
+           "label": "Opens it",
+           "path": "src/extension.ts",
+           "startLine": 674,
+           "endLine": 678,
+           "anchor": "async function openFlow(name: string) {"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "step",
+   "title": "Walkthrough step",
+   "route": "a walkthrough is running",
+   "about": "One step of a walkthrough: its part of the system map, its note, and the conversation about it.",
+   "code": [
+    {
+     "label": "Step page",
+     "path": "src/panel.ts",
+     "startLine": 596,
+     "endLine": 623,
+     "anchor": "const s = state"
+    },
+    {
+     "label": "Step shown",
+     "path": "src/extension.ts",
+     "startLine": 543,
+     "endLine": 572,
+     "anchor": "async function showStep(index: number) {"
+    },
+    {
+     "label": "State sent",
+     "path": "src/extension.ts",
+     "startLine": 578,
+     "endLine": 627,
+     "anchor": "function updatePanel() {"
+    }
+   ],
+   "body": [
+    {
+     "type": "column",
+     "pad": 12,
+     "gap": 10,
+     "children": [
+      {
+       "type": "row",
+       "gap": 2,
+       "code": [
+        {
+         "label": "Header",
+         "path": "src/panel.ts",
+         "startLine": 599,
+         "endLine": 606,
+         "anchor": "el('div', { class: 'top' },"
+        }
+       ],
+       "children": [
+        {
+         "type": "text",
+         "label": "How Clairvoyant works",
+         "grow": true,
+         "tone": "muted",
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "network",
+         "about": "Show this on the system map",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 601,
+           "anchor": "...(map ? [icon('map', 'Show this on the system map', false, () => vscode.postMessage({ type: 'openMap' }))] : []),"
+          }
+         ],
+         "to": "tabs/system-map",
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "braces",
+         "about": "All schemas",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 602,
+           "anchor": "...(s.allSchemas.length ? [on(icon('schema', showSchemas ? 'Hide schemas' : 'All schemas', false, () => { showSchemas = !showSchemas; showSteps = false; render() }), showSchemas)] : []),"
+          }
+         ],
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "list",
+         "about": "All steps",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 603,
+           "anchor": "on(icon('list', showSteps ? 'Hide steps' : 'All steps', false, () => { showSteps = !showSteps; showSchemas = false; render() }), showSteps),"
+          }
+         ],
+         "to": "steps",
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "arrow-left",
+         "about": "Previous step",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 604,
+           "anchor": "icon('prev', 'Previous step (⌥[)', s.index <= 1, () => vscode.postMessage({ type: 'go', index: s.index - 2 })),"
+          }
+         ],
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "arrow-right",
+         "about": "Next step",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 605,
+           "anchor": "icon('next', 'Next step (⌥])', s.index >= s.total, () => vscode.postMessage({ type: 'go', index: s.index })),"
+          }
+         ],
+         "size": "small"
+        },
+        {
+         "type": "button",
+         "icon": "x",
+         "about": "End walkthrough",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 606,
+           "anchor": "icon('stop', s.back ?? 'End walkthrough', false, () => vscode.postMessage({ type: 'stop' }))"
+          },
+          {
+           "label": "Ends it",
+           "path": "src/extension.ts",
+           "startLine": 1064,
+           "endLine": 1077,
+           "anchor": "function stopWalkthrough(reopen = true) {"
+          }
+         ],
+         "to": "home",
+         "size": "small"
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "label": "5/19  Routing a call",
+       "size": "small",
+       "about": "Step number and title",
+       "code": [
+        {
+         "label": "Title",
+         "path": "src/panel.ts",
+         "startLine": 608,
+         "anchor": "el('h2', {}, el('span', { class: 'count', title: 'Step ' + s.index + ' of ' + s.total }, s.index + '/' + s.total), ...(s.verb ? [el('span', { class: 'verb v-' + s.verb }, s.verb)] : []), s.title),"
+        }
+       ]
+      },
+      {
+       "type": "link",
+       "label": "src/bridge.ts:25-50",
+       "about": "Shows the step’s lines in the editor",
+       "code": [
+        {
+         "label": "Link",
+         "path": "src/panel.ts",
+         "startLine": 611,
+         "anchor": "el('span', { class: 'loc', title: 'Show these lines', onclick: () => vscode.postMessage({ type: 'reveal' }) }, s.location),"
+        },
+        {
+         "label": "Reveals them",
+         "path": "src/extension.ts",
+         "startLine": 160,
+         "anchor": "reveal: () => walkthrough && void show(walkthrough.steps[walkthrough.index].path, walkthrough.steps[walkthrough.index]),"
+        }
+       ]
+      },
+      {
+       "type": "image",
+       "label": "System map, this step",
+       "icon": "network",
+       "height": 150,
+       "about": "The step’s part of the system map, zoomed to its boxes",
+       "code": [
+        {
+         "label": "Box in the panel",
+         "path": "src/panel.ts",
+         "startLine": 474,
+         "endLine": 485,
+         "anchor": "function diagramBox(d) {"
+        },
+        {
+         "label": "Drawn by",
+         "path": "src/webview/diagram.ts",
+         "startLine": 163,
+         "anchor": "async function render(container: HTMLElement, skeleton: unknown[], view: View, changed?: () => void) {"
+        },
+        {
+         "label": "Layout",
+         "path": "src/diagram.ts",
+         "startLine": 366,
+         "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": "pickWindow chooses the window for a call: the one a thread id names, the one whose folder holds the path, or the last one focused.",
+       "about": "The step’s note",
+       "code": [
+        {
+         "label": "Note",
+         "path": "src/panel.ts",
+         "startLine": 620,
+         "anchor": "el('div', { class: 'note', html: s.note }),"
+        },
+        {
+         "label": "Markdown",
+         "path": "src/panel.ts",
+         "startLine": 192,
+         "anchor": ": await markdown(s.note)"
+        }
+       ]
+      },
+      {
+       "type": "card",
+       "label": "WindowEntry",
+       "detail": "5 fields · src/registry.ts:4",
+       "about": "Card for a schema the step uses",
+       "to": "schema",
+       "code": [
+        {
+         "label": "Card",
+         "path": "src/panel.ts",
+         "startLine": 490,
+         "endLine": 506,
+         "anchor": "function schemaCard(c, openByDefault, inFlow) {"
+        },
+        {
+         "label": "Fields read from code",
+         "path": "src/schema-parse.ts",
+         "startLine": 23,
+         "anchor": "export function findDefinition(lines: string[], name: string): number {"
+        }
+       ]
+      },
+      {
+       "type": "card",
+       "about": "The conversation about this step",
+       "code": [
+        {
+         "label": "Messages",
+         "path": "src/panel.ts",
+         "startLine": 626,
+         "endLine": 628,
+         "anchor": "root.append(el('div', { class: 'msgs' }, ...s.messages.map((m) =>"
+        },
+        {
+         "label": "Headless answer",
+         "path": "src/extension.ts",
+         "startLine": 377,
+         "endLine": 421,
+         "anchor": "function answerHeadless(t: TrackedThread, prompt: string) {"
+        }
+       ],
+       "children": [
+        {
+         "type": "text",
+         "label": "You",
+         "size": "small",
+         "tone": "muted"
+        },
+        {
+         "type": "text",
+         "label": "What if two windows have the folder open?"
+        }
+       ]
+      },
+      {
+       "type": "textarea",
+       "detail": "Ask about this step, or ask Claude to change it…",
+       "about": "Question box",
+       "code": [
+        {
+         "label": "Box",
+         "path": "src/panel.ts",
+         "startLine": 630,
+         "endLine": 633,
+         "anchor": "const box = el('textarea', {"
+        },
+        {
+         "label": "Sent to",
+         "path": "src/extension.ts",
+         "startLine": 483,
+         "endLine": 492,
+         "anchor": "function onPanelAsk(text: string) {"
+        },
+        {
+         "label": "Runs Claude",
+         "path": "src/ask.ts",
+         "startLine": 11,
+         "anchor": "export interface AskOptions {"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "All steps",
+   "route": "list button pressed",
+   "about": "The walkthrough’s steps, over its header. Click one to jump to it.",
+   "code": [
+    {
+     "label": "List",
+     "path": "src/panel.ts",
+     "startLine": 614,
+     "endLine": 616,
+     "anchor": "...(showSteps ? [el('ol', { class: 'steps' }, ...s.steps.map((t, i) =>"
+    }
+   ],
+   "body": [
+    {
+     "type": "column",
+     "pad": 12,
+     "children": [
+      {
+       "type": "heading",
+       "label": "5/19  Routing a call",
+       "size": "small"
+      },
+      {
+       "type": "list",
+       "about": "Jumps to a step",
+       "to": "step",
+       "code": [
+        {
+         "label": "Row",
+         "path": "src/panel.ts",
+         "startLine": 615,
+         "anchor": "el('li', { class: i + 1 === s.index ? 'current' : '', onclick: () => { showSteps = false; vscode.postMessage({ type: 'go', index: i }) } }, t)"
+        },
+        {
+         "label": "Goes there",
+         "path": "src/extension.ts",
+         "startLine": 543,
+         "endLine": 572,
+         "anchor": "async function showStep(index: number) {"
+        }
+       ],
+       "children": [
+        {
+         "type": "listitem",
+         "label": "Two halves",
+         "pad": 8
+        },
+        {
+         "type": "listitem",
+         "label": "The tool table",
+         "pad": 8
+        },
+        {
+         "type": "listitem",
+         "label": "How the bridge finds windows",
+         "pad": 8
+        },
+        {
+         "type": "listitem",
+         "label": "Each window serves a port",
+         "pad": 8
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schema",
+   "title": "Schema page",
+   "route": "a data flow is open",
+   "about": "One schema: an example, its flows, and which steps set and use each field.",
+   "code": [
+    {
+     "label": "Page",
+     "path": "src/panel.ts",
+     "startLine": 523,
+     "endLine": 565,
+     "anchor": "function renderFlow(f) {"
+    },
+    {
+     "label": "Data",
+     "path": "src/extension.ts",
+     "startLine": 723,
+     "endLine": 742,
+     "anchor": "function updateFlowPanel() {"
+    }
+   ],
+   "body": [
+    {
+     "type": "column",
+     "pad": 12,
+     "gap": 12,
+     "children": [
+      {
+       "type": "row",
+       "gap": 4,
+       "children": [
+        {
+         "type": "button",
+         "icon": "arrow-left",
+         "about": "Back",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/panel.ts",
+           "startLine": 537,
+           "anchor": "el('div', { class: 'top' }, icon('prev', back, false, () => vscode.postMessage({ type: 'closeFlow' })), el('div', { class: 'tour' }, 'Data flow · ' + f.location)),"
+          }
+         ],
+         "to": "home",
+         "size": "small"
+        },
+        {
+         "type": "text",
+         "label": "Data flow · src/registry.ts:4",
+         "tone": "muted",
+         "size": "small"
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "label": "WindowEntry",
+       "size": "small",
+       "about": "Goes to the definition",
+       "code": [
+        {
+         "label": "Name",
+         "path": "src/panel.ts",
+         "startLine": 527,
+         "anchor": "const name = el('span', { class: 'sname', title: f.found ? 'Go to the definition' : 'Definition not found' }, f.schema)"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "label": "How the bridge finds each VS Code window."
+      },
+      {
+       "type": "code",
+       "label": "{ \"pid\": 79393, \"port\": 51022,\n  \"folders\": [\"/Users/me/app\"] }",
+       "about": "One real object",
+       "code": [
+        {
+         "label": "Example",
+         "path": "src/panel.ts",
+         "startLine": 541,
+         "anchor": "...(f.example ? [el('pre', { class: 'example', title: 'One real ' + f.schema }, f.example)] : []),"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "label": "FLOWS",
+         "size": "small",
+         "tone": "muted"
+        },
+        {
+         "type": "listitem",
+         "label": "A  Lifecycle",
+         "detail": "3 steps",
+         "pad": 6,
+         "to": "step",
+         "about": "Plays this flow",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 544,
+           "endLine": 547,
+           "anchor": "el('li', { title: 'Step through this flow', onclick: () => play(i, 0) },"
+          },
+          {
+           "label": "Plays it",
+           "path": "src/extension.ts",
+           "startLine": 688,
+           "endLine": 721,
+           "anchor": "async function playFlow(part: number, index = 0) {"
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "label": "B  Routing a tool call",
+         "detail": "2 steps",
+         "pad": 6,
+         "to": "step",
+         "about": "Plays this flow",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 544,
+           "endLine": 547,
+           "anchor": "el('li', { title: 'Step through this flow', onclick: () => play(i, 0) },"
+          },
+          {
+           "label": "Plays it",
+           "path": "src/extension.ts",
+           "startLine": 688,
+           "endLine": 721,
+           "anchor": "async function playFlow(part: number, index = 0) {"
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "label": "C  Refreshed on focus",
+         "detail": "2 steps",
+         "pad": 6,
+         "to": "step",
+         "about": "Plays this flow",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 544,
+           "endLine": 547,
+           "anchor": "el('li', { title: 'Step through this flow', onclick: () => play(i, 0) },"
+          },
+          {
+           "label": "Plays it",
+           "path": "src/extension.ts",
+           "startLine": 688,
+           "endLine": 721,
+           "anchor": "async function playFlow(part: number, index = 0) {"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "table",
+       "about": "Which steps set and use each field",
+       "items": [
+        "Field",
+        "Set in",
+        "Used in"
+       ],
+       "rows": [
+        [
+         "pid",
+         "A1",
+         "B2"
+        ],
+        [
+         "port",
+         "A1",
+         "B2"
+        ],
+        [
+         "folders",
+         "A1, C1",
+         "B1"
+        ]
+       ],
+       "code": [
+        {
+         "label": "Table",
+         "path": "src/panel.ts",
+         "startLine": 549,
+         "endLine": 555,
+         "anchor": "el('table', { class: 'ftable' },"
+        },
+        {
+         "label": "Worked out in",
+         "path": "src/extension.ts",
+         "startLine": 723,
+         "endLine": 742,
+         "anchor": "function updateFlowPanel() {"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "label": "WALKTHROUGHS",
+         "size": "small",
+         "tone": "muted"
+        },
+        {
+         "type": "listitem",
+         "label": "How Clairvoyant works",
+         "detail": "Steps 3, 4 of 19",
+         "pad": 6,
+         "to": "step",
+         "code": [
+          {
+           "label": "Row",
+           "path": "src/panel.ts",
+           "startLine": 559,
+           "endLine": 562,
+           "anchor": "el('li', { title: 'Open at ' + (w.steps.length ? 'step ' + (w.steps[0] + 1) : 'the first step'), onclick: () => vscode.postMessage({ type: 'play', file: w.file, index: w.steps[0] ?? 0 }) },"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

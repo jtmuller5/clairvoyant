@@ -1,0 +1,287 @@
+{
+  "title": "Clairvoyant",
+  "updatedAt": "2026-12-01T19:18:17.029Z",
+  "machines": [
+    {
+      "id": "mac",
+      "label": "Your computer",
+      "detail": "macOS, Linux or Windows",
+      "processes": [
+        {
+          "id": "claude",
+          "label": "Claude Code",
+          "detail": "one per session",
+          "processes": [
+            {
+              "id": "agent",
+              "label": "Agent",
+              "kind": "system",
+              "about": "The session you talk to. It decides when to call Clairvoyant's tools."
+            },
+            {
+              "id": "bridge",
+              "label": "bridge.js (stdio MCP)",
+              "about": "A stdio MCP server. It defines the tools and forwards each call to the VS Code window that owns the file, thread or highlight.",
+              "path": "src/bridge.ts"
+            }
+          ],
+          "about": "Any MCP client: Claude Code in a terminal, or the Claude desktop app. It starts one bridge per session."
+        },
+        {
+          "id": "vscode",
+          "label": "VS Code",
+          "detail": "one extension host per window",
+          "processes": [
+            {
+              "id": "server",
+              "label": "Extension host HTTP",
+              "about": "The extension itself. It serves POST /call on a random localhost port and holds the window's highlights, threads and running walkthrough.",
+              "path": "src/extension.ts"
+            },
+            {
+              "id": "panel",
+              "label": "Walkthrough panel",
+              "about": "The side bar webview. It shows the current step, its part of this map, schema cards and the question box.",
+              "path": "src/panel.ts"
+            },
+            {
+              "id": "headless",
+              "label": "claude -p",
+              "kind": "system",
+              "about": "Claude Code run headless to answer a question when no agent is waiting. It gets read-only tools and update_step.",
+              "path": "src/ask.ts"
+            },
+            {
+              "id": "editor",
+              "label": "Editor",
+              "about": "VS Code's own editors: the highlights, comment threads, hover cards and folds that Clairvoyant puts on code.",
+              "kind": "system"
+            },
+            {
+              "id": "map-tab",
+              "label": "System map tab",
+              "about": "The editor tab with the whole map, and the walkthroughs and data flows through each part of it.",
+              "path": "src/map-panel.ts"
+            },
+            {
+              "id": "headless-bridge",
+              "label": "bridge.js (pinned)",
+              "about": "The same bridge, started by claude -p with only the update_step tool and pinned to the window that asked.",
+              "path": "src/bridge.ts"
+            },
+            {
+              "id": "ui-tab",
+              "label": "UI map tab",
+              "kind": "service",
+              "path": "src/webview/ui.ts",
+              "about": "Editor tab that draws every screen of a project as a mockup. Clicking a part opens its code beside it."
+            }
+          ],
+          "about": "VS Code with the extension installed. Each window runs its own extension host."
+        },
+        {
+          "id": "registry",
+          "label": "~/.clairvoyant/windows",
+          "kind": "database",
+          "about": "One JSON file per open window: its port, token, folders and when it was last focused. It is how a bridge finds a window.",
+          "path": "src/registry.ts"
+        },
+        {
+          "id": "tours",
+          "label": ".clairvoyant/walkthroughs",
+          "kind": "database",
+          "about": "Saved walkthroughs, one file each, in the project. Steps name boxes and arrows of the map by id.",
+          "path": "src/walkthroughs.ts"
+        },
+        {
+          "id": "flows",
+          "label": ".clairvoyant/flows",
+          "about": "Saved data flows, one file per schema, in the project.",
+          "path": "src/flows.ts",
+          "kind": "database"
+        },
+        {
+          "id": "map",
+          "label": ".clairvoyant/map.json",
+          "about": "The system map: every box and arrow of the project. Walkthroughs and data flows show parts of it.",
+          "path": "src/map.ts",
+          "kind": "database"
+        },
+        {
+          "id": "code",
+          "label": "Project code",
+          "about": "The project's source files. Steps point at lines in them, and schema fields are read from them each time.",
+          "kind": "database"
+        },
+        {
+          "id": "ui",
+          "label": ".clairvoyant/ui",
+          "kind": "database",
+          "path": "src/ui-map.ts",
+          "about": "The UI map: one file per app, with its screens as mockups and the code each part links to."
+        }
+      ],
+      "about": "The Mac where the editor and the agent run. Nothing in Clairvoyant listens outside localhost."
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic API",
+      "processes": [
+        {
+          "id": "models",
+          "label": "Claude",
+          "about": "The model behind both the agent and headless answers.",
+          "kind": "model"
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "id": "tool-call",
+      "from": "agent",
+      "to": "bridge",
+      "label": "tool call (stdio)"
+    },
+    {
+      "id": "forward",
+      "from": "bridge",
+      "to": "server",
+      "label": "POST /call"
+    },
+    {
+      "id": "find-windows",
+      "from": "bridge",
+      "to": "registry",
+      "label": "reads",
+      "kind": "data"
+    },
+    {
+      "id": "register",
+      "from": "server",
+      "to": "registry",
+      "label": "writes",
+      "kind": "data"
+    },
+    {
+      "id": "panel-state",
+      "from": "server",
+      "to": "panel",
+      "label": "state, events",
+      "kind": "event",
+      "both": true
+    },
+    {
+      "id": "ask",
+      "from": "server",
+      "to": "headless",
+      "label": "starts"
+    },
+    {
+      "id": "save-tour",
+      "from": "server",
+      "to": "tours",
+      "label": "reads, writes",
+      "kind": "data",
+      "both": true
+    },
+    {
+      "id": "headless-call",
+      "from": "headless",
+      "to": "headless-bridge",
+      "label": "update_step (stdio)"
+    },
+    {
+      "id": "headless-forward",
+      "from": "headless-bridge",
+      "to": "server",
+      "label": "POST /call"
+    },
+    {
+      "id": "headless-find",
+      "from": "headless-bridge",
+      "to": "registry",
+      "label": "reads",
+      "kind": "data"
+    },
+    {
+      "id": "draw",
+      "from": "server",
+      "to": "editor",
+      "label": "highlights, folds"
+    },
+    {
+      "id": "user-input",
+      "from": "editor",
+      "to": "server",
+      "label": "comments, focus",
+      "kind": "event"
+    },
+    {
+      "id": "map-state",
+      "from": "server",
+      "to": "map-tab",
+      "label": "state, events",
+      "kind": "event",
+      "both": true
+    },
+    {
+      "id": "save-flow",
+      "from": "server",
+      "to": "flows",
+      "label": "reads, writes",
+      "kind": "data",
+      "both": true
+    },
+    {
+      "id": "save-map",
+      "from": "server",
+      "to": "map",
+      "label": "reads, writes",
+      "kind": "data",
+      "both": true
+    },
+    {
+      "id": "read-code",
+      "from": "server",
+      "to": "code",
+      "label": "reads",
+      "kind": "data"
+    },
+    {
+      "id": "headless-read",
+      "from": "headless",
+      "to": "code",
+      "label": "reads",
+      "kind": "data"
+    },
+    {
+      "id": "agent-model",
+      "from": "agent",
+      "to": "models",
+      "label": "prompts"
+    },
+    {
+      "id": "headless-model",
+      "from": "headless",
+      "to": "models",
+      "label": "prompts"
+    },
+    {
+      "id": "ui-state",
+      "from": "server",
+      "to": "ui-tab",
+      "label": "state, clicks",
+      "kind": "event",
+      "both": true
+    },
+    {
+      "id": "save-ui",
+      "from": "server",
+      "to": "ui",
+      "label": "reads, writes",
+      "kind": "data",
+      "both": true
+    }
+  ]
+}

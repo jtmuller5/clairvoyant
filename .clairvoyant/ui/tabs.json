@@ -1,0 +1,2207 @@
+{
+ "title": "Editor tabs",
+ "kind": "web",
+ "id": "tabs",
+ "theme": {
+  "background": "#1e1e1e",
+  "surface": "#181818",
+  "text": "#cccccc",
+  "muted": "#9d9d9d",
+  "accent": "#4daafc",
+  "onAccent": "#ffffff",
+  "border": "#333333",
+  "radius": 3
+ },
+ "pages": [
+  "src/*-panel.ts"
+ ],
+ "screens": [
+  {
+   "id": "system-map",
+   "title": "System map",
+   "route": "Clairvoyant: Open System Map",
+   "about": "The whole architecture, with the walkthroughs and data flows that go through it.",
+   "code": [
+    {
+     "label": "Page",
+     "path": "src/webview/map.ts",
+     "startLine": 235,
+     "endLine": 239,
+     "anchor": "function render() {"
+    },
+    {
+     "label": "Tab",
+     "path": "src/map-panel.ts",
+     "startLine": 15,
+     "endLine": 44,
+     "anchor": "export class MapPanel {"
+    },
+    {
+     "label": "State",
+     "path": "src/map-state.ts",
+     "startLine": 48,
+     "endLine": 74,
+     "anchor": "export function mapState(map: SystemMap | undefined, title: string, tours: Tour[]): MapState {"
+    }
+   ],
+   "body": [
+    {
+     "type": "row",
+     "align": "stretch",
+     "grow": true,
+     "gap": 0,
+     "children": [
+      {
+       "type": "column",
+       "grow": true,
+       "pad": 24,
+       "gap": 24,
+       "background": "#ffffff",
+       "color": "#343a40",
+       "about": "The whole map, drawn with Excalidraw",
+       "code": [
+        {
+         "label": "Draws the map",
+         "path": "src/webview/map.ts",
+         "startLine": 119,
+         "endLine": 154,
+         "anchor": "async function draw() {"
+        },
+        {
+         "label": "Pan and zoom",
+         "path": "src/webview/map.ts",
+         "startLine": 180,
+         "endLine": 219,
+         "anchor": "canvas.addEventListener('pointerdown', (e) => {"
+        }
+       ],
+       "children": [
+        {
+         "type": "row",
+         "align": "start",
+         "gap": 24,
+         "children": [
+          {
+           "type": "card",
+           "label": "Claude Code",
+           "grow": true,
+           "detail": "agent",
+           "background": "#f1f3f5",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "MCP bridge",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "VS Code",
+           "grow": true,
+           "detail": "extension host",
+           "background": "#e7f5ff",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "HTTP server",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "Panels",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "Disk",
+           "grow": true,
+           "detail": ".clairvoyant",
+           "background": "#fff9db",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "map.json",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "walkthroughs/",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "align": "end",
+         "gap": 4,
+         "children": [
+          {
+           "type": "button",
+           "icon": "minus",
+           "about": "Zoom out",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 158,
+             "anchor": "button('−', 'Zoom out', () => zoom(1 / 1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "icon": "plus",
+           "about": "Zoom in",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 159,
+             "anchor": "button('+', 'Zoom in', () => zoom(1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Fit",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 161,
+             "anchor": "'Fit',"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "sidebar",
+       "width": 300,
+       "gap": 10,
+       "children": [
+        {
+         "type": "heading",
+         "label": "Clairvoyant",
+         "size": "small",
+         "detail": "18 boxes · 19 arrows",
+         "code": [
+          {
+           "label": "Overview",
+           "path": "src/webview/map.ts",
+           "startLine": 253,
+           "endLine": 292,
+           "anchor": "function overview(): Kid[] {"
+          }
+         ]
+        },
+        {
+         "type": "button",
+         "label": "Add to the map",
+         "tone": "primary",
+         "size": "small",
+         "about": "Moves older tours’ own diagrams into the map",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/webview/map.ts",
+           "startLine": 283,
+           "anchor": "el('button', { class: 'main', onclick: () => vscode.postMessage({ type: 'adopt' }) }, 'Add to the map')"
+          },
+          {
+           "label": "Moves them",
+           "path": "src/map.ts",
+           "startLine": 132,
+           "endLine": 164,
+           "anchor": "export async function adoptSaved(folder: vscode.Uri): Promise<{ files: number; added: string[] }> {"
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "WALKTHROUGHS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "How Clairvoyant works",
+           "detail": "19 steps",
+           "pad": 6,
+           "to": "system-map-tour",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 265,
+             "anchor": "row({}, () => select({ tour: t.key }), el('div', {}, t.title), el('div', { class: 'meta' }, `${plural(t.steps.length, 'step')}${s.running?.key === t.key ? ' · playing' : ''}`))"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "DATA FLOWS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "WindowEntry · Lifecycle",
+           "detail": "3 steps",
+           "pad": 6,
+           "to": "system-map-tour",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 265,
+             "anchor": "row({}, () => select({ tour: t.key }), el('div', {}, t.title), el('div', { class: 'meta' }, `${plural(t.steps.length, 'step')}${s.running?.key === t.key ? ' · playing' : ''}`))"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "NOT IN ANY TOUR",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "models API",
+           "pad": 6,
+           "to": "system-map-box",
+           "code": [
+            {
+             "label": "List",
+             "path": "src/webview/map.ts",
+             "startLine": 288,
+             "anchor": "...(missed.length && s.tours.length ? [el('h3', {}, 'Not in any tour'), el('ul', {}, ...missed.map((b) => row({}, () => select({ box: b.id }), b.label)))] : [])"
+            },
+            {
+             "label": "Coverage",
+             "path": "src/webview/map.ts",
+             "startLine": 293,
+             "endLine": 303,
+             "anchor": "function coverage() {"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system-map-box",
+   "title": "System map, a box selected",
+   "route": "click a box",
+   "about": "What one box is, its code, its connections and the tours through it.",
+   "code": [
+    {
+     "label": "Side",
+     "path": "src/webview/map.ts",
+     "startLine": 338,
+     "endLine": 381,
+     "anchor": "function boxSide(b: MapBox): Kid[] {"
+    }
+   ],
+   "body": [
+    {
+     "type": "row",
+     "align": "stretch",
+     "grow": true,
+     "gap": 0,
+     "children": [
+      {
+       "type": "column",
+       "grow": true,
+       "pad": 24,
+       "gap": 24,
+       "background": "#ffffff",
+       "color": "#343a40",
+       "about": "The whole map, drawn with Excalidraw",
+       "code": [
+        {
+         "label": "Draws the map",
+         "path": "src/webview/map.ts",
+         "startLine": 119,
+         "endLine": 154,
+         "anchor": "async function draw() {"
+        },
+        {
+         "label": "Pan and zoom",
+         "path": "src/webview/map.ts",
+         "startLine": 180,
+         "endLine": 219,
+         "anchor": "canvas.addEventListener('pointerdown', (e) => {"
+        }
+       ],
+       "children": [
+        {
+         "type": "row",
+         "align": "start",
+         "gap": 24,
+         "children": [
+          {
+           "type": "card",
+           "label": "Claude Code",
+           "grow": true,
+           "detail": "agent",
+           "background": "#f1f3f5",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "MCP bridge",
+             "tone": "primary",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "VS Code",
+           "grow": true,
+           "detail": "extension host",
+           "background": "#e7f5ff",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "HTTP server",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "Panels",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "Disk",
+           "grow": true,
+           "detail": ".clairvoyant",
+           "background": "#fff9db",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "map.json",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "walkthroughs/",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "align": "end",
+         "gap": 4,
+         "children": [
+          {
+           "type": "button",
+           "icon": "minus",
+           "about": "Zoom out",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 158,
+             "anchor": "button('−', 'Zoom out', () => zoom(1 / 1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "icon": "plus",
+           "about": "Zoom in",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 159,
+             "anchor": "button('+', 'Zoom in', () => zoom(1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Fit",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 161,
+             "anchor": "'Fit',"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "sidebar",
+       "width": 300,
+       "gap": 10,
+       "children": [
+        {
+         "type": "link",
+         "label": "‹ Whole map",
+         "to": "system-map",
+         "code": [
+          {
+           "label": "Link",
+           "path": "src/webview/map.ts",
+           "startLine": 251,
+           "anchor": "const back = () => el('a', { class: 'back', tabindex: 0, role: 'button', onclick: () => select(undefined), onkeydown: (e: KeyboardEvent) => e.key === 'Enter' && select(undefined) }, '‹ Whole map')"
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "label": "MCP bridge",
+         "size": "small",
+         "detail": "service · in Claude Code"
+        },
+        {
+         "type": "link",
+         "label": "src/bridge.ts",
+         "about": "Opens the code",
+         "code": [
+          {
+           "label": "Link",
+           "path": "src/webview/map.ts",
+           "startLine": 359,
+           "anchor": "...(b.path ? [el('span', { class: 'link path', title: 'Open the code', onclick: () => vscode.postMessage({ type: 'openPath', path: b.path }) }, b.path)] : []),"
+          },
+          {
+           "label": "Opens it",
+           "path": "src/extension.ts",
+           "startLine": 854,
+           "endLine": 861,
+           "anchor": "async function openMapPath(path: string) {"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "label": "Forwards each tool call to the window that owns the file.",
+         "code": [
+          {
+           "label": "About",
+           "path": "src/webview/map.ts",
+           "startLine": 360,
+           "anchor": "...(b.about ? [el('p', { class: 'about' }, b.about)] : []),"
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "CONNECTIONS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "→ HTTP server",
+           "detail": "POST /call · call",
+           "pad": 6,
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 342,
+             "endLine": 346,
+             "anchor": "const arrowRow = (a: MapArrow) => {"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "TOURS THROUGH HERE",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "How Clairvoyant works",
+           "detail": "Steps 1, 2, 5 of 19",
+           "pad": 6,
+           "about": "Plays from its first step here",
+           "to": "panel/step",
+           "code": [
+            {
+             "label": "Uses",
+             "path": "src/webview/map.ts",
+             "startLine": 351,
+             "endLine": 354,
+             "anchor": "const uses = s.tours"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system-map-tour",
+   "title": "System map, a tour lit up",
+   "route": "click a tour",
+   "about": "A walkthrough’s path over the map. Hover a step to see its boxes.",
+   "code": [
+    {
+     "label": "Side",
+     "path": "src/webview/map.ts",
+     "startLine": 305,
+     "endLine": 336,
+     "anchor": "function tourSide(key: string): Kid[] {"
+    },
+    {
+     "label": "What lights up",
+     "path": "src/webview/map.ts",
+     "startLine": 48,
+     "endLine": 70,
+     "anchor": "function view() {"
+    }
+   ],
+   "body": [
+    {
+     "type": "row",
+     "align": "stretch",
+     "grow": true,
+     "gap": 0,
+     "children": [
+      {
+       "type": "column",
+       "grow": true,
+       "pad": 24,
+       "gap": 24,
+       "background": "#ffffff",
+       "color": "#343a40",
+       "about": "The whole map, drawn with Excalidraw",
+       "code": [
+        {
+         "label": "Draws the map",
+         "path": "src/webview/map.ts",
+         "startLine": 119,
+         "endLine": 154,
+         "anchor": "async function draw() {"
+        },
+        {
+         "label": "Pan and zoom",
+         "path": "src/webview/map.ts",
+         "startLine": 180,
+         "endLine": 219,
+         "anchor": "canvas.addEventListener('pointerdown', (e) => {"
+        }
+       ],
+       "children": [
+        {
+         "type": "row",
+         "align": "start",
+         "gap": 24,
+         "children": [
+          {
+           "type": "card",
+           "label": "Claude Code",
+           "grow": true,
+           "detail": "agent",
+           "background": "#f1f3f5",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "MCP bridge",
+             "tone": "primary",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "VS Code",
+           "grow": true,
+           "detail": "extension host",
+           "background": "#e7f5ff",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "HTTP server",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "Panels",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "card",
+           "label": "Disk",
+           "grow": true,
+           "detail": ".clairvoyant",
+           "background": "#fff9db",
+           "code": [
+            {
+             "label": "Click target",
+             "path": "src/webview/map.ts",
+             "startLine": 139,
+             "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+            },
+            {
+             "label": "Drawn by",
+             "path": "src/webview/diagram.ts",
+             "startLine": 229,
+             "anchor": "async function draw(skeleton: unknown[], view: View) {"
+            },
+            {
+             "label": "Layout",
+             "path": "src/diagram.ts",
+             "startLine": 366,
+             "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+            }
+           ],
+           "children": [
+            {
+             "type": "button",
+             "label": "map.json",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            },
+            {
+             "type": "button",
+             "label": "walkthroughs/",
+             "background": "#ffffff",
+             "color": "#343a40",
+             "code": [
+              {
+               "label": "Click target",
+               "path": "src/webview/map.ts",
+               "startLine": 139,
+               "anchor": "for (const [k, v] of Object.entries({ x: b.x + dx, y: b.y + dy, width: b.w, height: b.h, rx: 8, class: on ? 'hit on' : 'hit', tabindex: 0, role: 'button', 'aria-label': b.label }))"
+              },
+              {
+               "label": "Drawn by",
+               "path": "src/webview/diagram.ts",
+               "startLine": 229,
+               "anchor": "async function draw(skeleton: unknown[], view: View) {"
+              },
+              {
+               "label": "Layout",
+               "path": "src/diagram.ts",
+               "startLine": 366,
+               "anchor": "export function layout(spec: ArchitectureSpec): Skeleton {"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "align": "end",
+         "gap": 4,
+         "children": [
+          {
+           "type": "button",
+           "icon": "minus",
+           "about": "Zoom out",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 158,
+             "anchor": "button('−', 'Zoom out', () => zoom(1 / 1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "icon": "plus",
+           "about": "Zoom in",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 159,
+             "anchor": "button('+', 'Zoom in', () => zoom(1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Fit",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/map.ts",
+             "startLine": 161,
+             "anchor": "'Fit',"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "sidebar",
+       "width": 300,
+       "gap": 10,
+       "children": [
+        {
+         "type": "link",
+         "label": "‹ Whole map",
+         "to": "system-map",
+         "code": [
+          {
+           "label": "Link",
+           "path": "src/webview/map.ts",
+           "startLine": 251,
+           "anchor": "const back = () => el('a', { class: 'back', tabindex: 0, role: 'button', onclick: () => select(undefined), onkeydown: (e: KeyboardEvent) => e.key === 'Enter' && select(undefined) }, '‹ Whole map')"
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "label": "How Clairvoyant works",
+         "size": "small",
+         "detail": "Walkthrough · 19 steps"
+        },
+        {
+         "type": "button",
+         "label": "Play",
+         "tone": "primary",
+         "to": "panel/step",
+         "code": [
+          {
+           "label": "Button",
+           "path": "src/webview/map.ts",
+           "startLine": 319,
+           "anchor": "el('button', { class: 'main', onclick: () => play(t, 0) }, state!.running?.key === key ? 'Start again' : 'Play'),"
+          },
+          {
+           "label": "Plays it",
+           "path": "src/extension.ts",
+           "startLine": 847,
+           "endLine": 851,
+           "anchor": "async function playTour(file: string, part: number | undefined, step: number) {"
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "STEPS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "1  Two halves",
+           "detail": "Claude Code, VS Code",
+           "pad": 6,
+           "about": "Plays from this step",
+           "to": "panel/step",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 326,
+             "endLine": 331,
+             "anchor": "{ class: `step${sel.step === i ? ' on' : ''}`, title: 'Play from this step', onmouseenter: () => step(i) },"
+            }
+           ]
+          },
+          {
+           "type": "listitem",
+           "label": "2  The tool table",
+           "detail": "MCP bridge",
+           "pad": 6,
+           "about": "Plays from this step",
+           "to": "panel/step",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 326,
+             "endLine": 331,
+             "anchor": "{ class: `step${sel.step === i ? ' on' : ''}`, title: 'Play from this step', onmouseenter: () => step(i) },"
+            }
+           ]
+          },
+          {
+           "type": "listitem",
+           "label": "3  How the bridge finds windows",
+           "detail": "registry",
+           "pad": 6,
+           "about": "Plays from this step",
+           "to": "panel/step",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/map.ts",
+             "startLine": 326,
+             "endLine": 331,
+             "anchor": "{ class: `step${sel.step === i ? ' on' : ''}`, title: 'Play from this step', onmouseenter: () => step(i) },"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui-map",
+   "title": "UI map",
+   "route": "Clairvoyant: Open UI Map",
+   "about": "Every screen of the project, drawn as mockups. Click a part to open its code.",
+   "code": [
+    {
+     "label": "Page",
+     "path": "src/webview/ui.ts",
+     "startLine": 49,
+     "endLine": 62,
+     "anchor": "function build() {"
+    },
+    {
+     "label": "Tab",
+     "path": "src/ui-panel.ts",
+     "startLine": 15,
+     "endLine": 44,
+     "anchor": "export class UiPanel {"
+    },
+    {
+     "label": "State",
+     "path": "src/ui-map.ts",
+     "startLine": 244,
+     "endLine": 254,
+     "anchor": "private async state(folder: vscode.Uri): Promise<UiState> {"
+    }
+   ],
+   "body": [
+    {
+     "type": "row",
+     "align": "stretch",
+     "grow": true,
+     "gap": 0,
+     "children": [
+      {
+       "type": "column",
+       "grow": true,
+       "pad": 24,
+       "gap": 24,
+       "about": "The board",
+       "code": [
+        {
+         "label": "Board",
+         "path": "src/webview/ui.ts",
+         "startLine": 64,
+         "endLine": 81,
+         "anchor": "function appNode(app: UiApp, titled: boolean) {"
+        },
+        {
+         "label": "Click",
+         "path": "src/webview/ui.ts",
+         "startLine": 223,
+         "endLine": 230,
+         "anchor": "function act(hit: NonNullable<ReturnType<typeof hitAt>>, walkOn: boolean) {"
+        },
+        {
+         "label": "Pan and zoom",
+         "path": "src/webview/ui.ts",
+         "startLine": 174,
+         "endLine": 213,
+         "anchor": "canvas.addEventListener('pointerdown', (e) => {"
+        }
+       ],
+       "children": [
+        {
+         "type": "heading",
+         "label": "Settings",
+         "size": "small",
+         "code": [
+          {
+           "label": "Groups",
+           "path": "src/webview/ui.ts",
+           "startLine": 65,
+           "endLine": 66,
+           "anchor": "const groups = new Map<string, UiScreen[]>()"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "gap": 24,
+         "align": "start",
+         "children": [
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Home",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Profile",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Billing",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "align": "end",
+         "gap": 4,
+         "children": [
+          {
+           "type": "button",
+           "icon": "minus",
+           "about": "Zoom out",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 121,
+             "anchor": "button('−', 'Zoom out', () => zoom(1 / 1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "icon": "plus",
+           "about": "Zoom in",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 122,
+             "anchor": "button('+', 'Zoom in', () => zoom(1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Fit",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 123,
+             "anchor": "button('Fit', 'Show every screen', () => ((touched = false), fit()), 'wide')"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "sidebar",
+       "width": 300,
+       "gap": 10,
+       "children": [
+        {
+         "type": "heading",
+         "label": "my-app",
+         "size": "small",
+         "detail": "12 screens"
+        },
+        {
+         "type": "input",
+         "detail": "Find a screen or part",
+         "about": "Search",
+         "code": [
+          {
+           "label": "Box",
+           "path": "src/webview/ui.ts",
+           "startLine": 368,
+           "endLine": 372,
+           "anchor": "const find = el('input', { class: 'find', type: 'search', placeholder: 'Find a screen or part', 'aria-label': 'Find a screen or part', value: query }) as HTMLInputElement"
+          },
+          {
+           "label": "Matches",
+           "path": "src/webview/ui.ts",
+           "startLine": 382,
+           "endLine": 398,
+           "anchor": "if (q) {"
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "NOT DRAWN YET",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "src/pages/Billing.tsx",
+           "pad": 6,
+           "about": "A page file no screen links to",
+           "code": [
+            {
+             "label": "List",
+             "path": "src/webview/ui.ts",
+             "startLine": 404,
+             "endLine": 410,
+             "anchor": "const missing = s.undrawn.flatMap((u) => ["
+            },
+            {
+             "label": "Found by",
+             "path": "src/ui-map.ts",
+             "startLine": 98,
+             "endLine": 108,
+             "anchor": "async function undrawn(folder: vscode.Uri, app: UiApp): Promise<string[]> {"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Copy request for your agent",
+           "tone": "primary",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 409,
+             "anchor": "el('button', { class: 'main', onclick: () => vscode.postMessage({ type: 'copy', text: request(u) }) }, 'Copy request for your agent')"
+            },
+            {
+             "label": "Text",
+             "path": "src/webview/ui.ts",
+             "startLine": 426,
+             "anchor": "const request = (u: UiState['undrawn'][number]) => `Draw these new pages on the Clairvoyant UI map (app \"${u.app}\"), with every part linked to its code:\\n${u.paths.map((p) => `- ${p}`).join('\\n')}`"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "SCREENS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "Home",
+           "detail": "/home",
+           "pad": 6,
+           "to": "ui-map-screen",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/ui.ts",
+             "startLine": 381,
+             "anchor": "const screenRow = (id: string, d: Drawn) => row(() => select({ screen: id }, true), {}, d.screen.title, ...(d.screen.route ? [el('div', { class: 'meta' }, d.screen.route)] : []))"
+            }
+           ]
+          },
+          {
+           "type": "listitem",
+           "label": "Profile",
+           "detail": "/profile",
+           "pad": 6,
+           "to": "ui-map-screen"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ui-map-screen",
+   "title": "UI map, a screen selected",
+   "route": "click a screen",
+   "about": "One screen: its code, its parts, where it leads and the tours through it.",
+   "code": [
+    {
+     "label": "Side",
+     "path": "src/webview/ui.ts",
+     "startLine": 439,
+     "endLine": 488,
+     "anchor": "function screenSide(d: Drawn): Kid[] {"
+    }
+   ],
+   "body": [
+    {
+     "type": "row",
+     "align": "stretch",
+     "grow": true,
+     "gap": 0,
+     "children": [
+      {
+       "type": "column",
+       "grow": true,
+       "pad": 24,
+       "gap": 24,
+       "about": "The board",
+       "code": [
+        {
+         "label": "Board",
+         "path": "src/webview/ui.ts",
+         "startLine": 64,
+         "endLine": 81,
+         "anchor": "function appNode(app: UiApp, titled: boolean) {"
+        },
+        {
+         "label": "Click",
+         "path": "src/webview/ui.ts",
+         "startLine": 223,
+         "endLine": 230,
+         "anchor": "function act(hit: NonNullable<ReturnType<typeof hitAt>>, walkOn: boolean) {"
+        },
+        {
+         "label": "Pan and zoom",
+         "path": "src/webview/ui.ts",
+         "startLine": 174,
+         "endLine": 213,
+         "anchor": "canvas.addEventListener('pointerdown', (e) => {"
+        }
+       ],
+       "children": [
+        {
+         "type": "heading",
+         "label": "Settings",
+         "size": "small",
+         "code": [
+          {
+           "label": "Groups",
+           "path": "src/webview/ui.ts",
+           "startLine": 65,
+           "endLine": 66,
+           "anchor": "const groups = new Map<string, UiScreen[]>()"
+          }
+         ]
+        },
+        {
+         "type": "row",
+         "gap": 24,
+         "align": "start",
+         "children": [
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Home",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "tone": "primary",
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Profile",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "column",
+           "width": 170,
+           "gap": 6,
+           "code": [
+            {
+             "label": "Frame",
+             "path": "src/webview/ui.ts",
+             "startLine": 83,
+             "endLine": 108,
+             "anchor": "function screenNode(app: UiApp, screen: UiScreen) {"
+            },
+            {
+             "label": "Parts",
+             "path": "src/webview/ui-draw.ts",
+             "startLine": 86,
+             "endLine": 115,
+             "anchor": "function one(e: UiElement, d: Drawer, key: string): HTMLElement {"
+            }
+           ],
+           "children": [
+            {
+             "type": "text",
+             "label": "Billing",
+             "size": "small"
+            },
+            {
+             "type": "card",
+             "height": 250,
+             "children": [
+              {
+               "type": "heading"
+              },
+              {
+               "type": "image",
+               "height": 60
+              },
+              {
+               "type": "button",
+               "label": "Save",
+               "tone": "primary",
+               "size": "small"
+              },
+              {
+               "type": "progress"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "align": "end",
+         "gap": 4,
+         "children": [
+          {
+           "type": "button",
+           "icon": "minus",
+           "about": "Zoom out",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 121,
+             "anchor": "button('−', 'Zoom out', () => zoom(1 / 1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "icon": "plus",
+           "about": "Zoom in",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 122,
+             "anchor": "button('+', 'Zoom in', () => zoom(1.3)),"
+            }
+           ]
+          },
+          {
+           "type": "button",
+           "label": "Fit",
+           "size": "small",
+           "code": [
+            {
+             "label": "Button",
+             "path": "src/webview/ui.ts",
+             "startLine": 123,
+             "anchor": "button('Fit', 'Show every screen', () => ((touched = false), fit()), 'wide')"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "sidebar",
+       "width": 300,
+       "gap": 10,
+       "children": [
+        {
+         "type": "link",
+         "label": "‹ All screens",
+         "to": "ui-map",
+         "code": [
+          {
+           "label": "Link",
+           "path": "src/webview/ui.ts",
+           "startLine": 442,
+           "anchor": "const back = (text: string, to: typeof selection) =>"
+          }
+         ]
+        },
+        {
+         "type": "heading",
+         "label": "Home",
+         "size": "small",
+         "detail": "/home"
+        },
+        {
+         "type": "text",
+         "label": "Where the app opens."
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "CODE",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "Component",
+           "detail": "src/pages/Home.tsx:12",
+           "pad": 6,
+           "about": "Opens the code beside the map",
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/ui.ts",
+             "startLine": 430,
+             "endLine": 431,
+             "anchor": "const refRow = (c: CodeRef) =>"
+            },
+            {
+             "label": "Opens it",
+             "path": "src/ui-map.ts",
+             "startLine": 306,
+             "endLine": 325,
+             "anchor": "private async jump(ref: CodeRef) {"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "PARTS",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "Save",
+           "detail": "src/pages/Home.tsx:48",
+           "pad": 6,
+           "code": [
+            {
+             "label": "Row",
+             "path": "src/webview/ui.ts",
+             "startLine": 459,
+             "endLine": 468,
+             "anchor": "const partRow = (p: Part) =>"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "LEADS TO",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "Profile",
+           "detail": "Avatar",
+           "pad": 6,
+           "code": [
+            {
+             "label": "Edges",
+             "path": "src/webview/ui.ts",
+             "startLine": 296,
+             "endLine": 304,
+             "anchor": "function edges() {"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "column",
+         "gap": 2,
+         "children": [
+          {
+           "type": "text",
+           "label": "TOURS THROUGH HERE",
+           "size": "small",
+           "tone": "muted"
+          },
+          {
+           "type": "listitem",
+           "label": "How saving works",
+           "detail": "Step 2 of 6",
+           "pad": 6,
+           "to": "panel/step",
+           "code": [
+            {
+             "label": "Matches",
+             "path": "src/webview/ui.ts",
+             "startLine": 492,
+             "endLine": 507,
+             "anchor": "function tours(refs: CodeRef[]): Kid[] {"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

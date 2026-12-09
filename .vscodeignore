@@ -1,0 +1,7 @@
+src/**
+scripts/**
+node_modules/**
+esbuild.mjs
+tsconfig.json
+**/*.map
+dist/*.vsix

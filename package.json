@@ -1,0 +1,161 @@
+{
+  "name": "clairvoyant",
+  "displayName": "Clairvoyant",
+  "description": "Lets an agent open files, highlight code and walk you through it, over MCP.",
+  "publisher": "sapidlabs",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Clairvoyant",
+      "properties": {
+        "clairvoyant.claudePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the claude binary that answers walkthrough questions when no agent is listening. Leave empty to find it automatically."
+        },
+        "clairvoyant.zoomDiagram": {
+          "type": "boolean",
+          "default": true,
+          "description": "Zoom the walkthrough diagram to each step's boxes and arrows, gliding between steps. When off, every step shows the whole diagram and nothing moves."
+        },
+        "clairvoyant.foldSchemas": {
+          "type": "boolean",
+          "default": true,
+          "description": "During a walkthrough, fold the schema definitions in the step's file that the step isn't about. They unfold when the walkthrough ends."
+        },
+        "clairvoyant.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model for answering walkthrough questions, such as sonnet or opus. Leave empty for Claude Code's default."
+        }
+      }
+    },
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "clairvoyant",
+          "title": "Clairvoyant",
+          "icon": "$(eye)"
+        }
+      ]
+    },
+    "views": {
+      "clairvoyant": [
+        {
+          "type": "webview",
+          "id": "clairvoyant.walkthrough",
+          "name": "Walkthrough",
+          "icon": "$(eye)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "clairvoyant.next",
+        "title": "Clairvoyant: Next Step",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "clairvoyant.prev",
+        "title": "Clairvoyant: Previous Step",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "clairvoyant.stop",
+        "title": "Clairvoyant: End Walkthrough"
+      },
+      {
+        "command": "clairvoyant.clear",
+        "title": "Clairvoyant: Clear Highlights and Threads"
+      },
+      {
+        "command": "clairvoyant.open",
+        "title": "Clairvoyant: Open Walkthrough",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "clairvoyant.map",
+        "title": "Clairvoyant: Open System Map",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "clairvoyant.ui",
+        "title": "Clairvoyant: Open UI Map",
+        "icon": "$(device-mobile)"
+      },
+      {
+        "command": "clairvoyant.adopt",
+        "title": "Clairvoyant: Move Saved Diagrams into the System Map"
+      },
+      {
+        "command": "clairvoyant.reply",
+        "title": "Send to Claude",
+        "enablement": "!commentIsEmpty"
+      }
+    ],
+    "menus": {
+      "comments/commentThread/context": [
+        {
+          "command": "clairvoyant.reply",
+          "group": "inline",
+          "when": "commentController == clairvoyant"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "clairvoyant.reply",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "clairvoyant.next",
+        "key": "alt+]",
+        "when": "clairvoyant.walkthroughActive"
+      },
+      {
+        "command": "clairvoyant.prev",
+        "key": "alt+[",
+        "when": "clairvoyant.walkthroughActive"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/webview",
+    "install-ext": "node scripts/install.mjs",
+    "format": "prettier --write src"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "lucide": "^1.85.0",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtmuller5/clairvoyant.git"
+  }
+}

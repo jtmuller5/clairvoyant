@@ -1,0 +1,477 @@
+{
+  "title": "How Clairvoyant works",
+  "description": "From an agent's tool call to the code highlight, the side panel and the system map.",
+  "updatedAt": "2026-11-30T21:00:56.358743Z",
+  "schemas": [
+    {
+      "name": "WindowEntry",
+      "path": "src/registry.ts",
+      "description": "What each VS Code window writes to ~/.clairvoyant/windows/<pid>.json so the bridge can find it.",
+      "fields": [
+        {
+          "name": "pid",
+          "note": "The extension host process. Also the prefix of thread and highlight ids"
+        },
+        {
+          "name": "token",
+          "note": "Bearer token the bridge must send"
+        },
+        {
+          "name": "folders",
+          "note": "Workspace folders, used to route a call by file path"
+        },
+        {
+          "name": "focusedAt",
+          "note": "Last focus time. The fallback when nothing else picks a window"
+        }
+      ]
+    },
+    {
+      "name": "CallRequest",
+      "path": "src/registry.ts",
+      "description": "The body the bridge POSTs to a window's /call endpoint: one tool call."
+    },
+    {
+      "name": "TrackedThread",
+      "path": "src/extension.ts",
+      "description": "One conversation between you and Claude, on code or on a walkthrough step. Kept in memory only.",
+      "fields": [
+        {
+          "name": "unread",
+          "note": "You wrote something no agent has read yet"
+        },
+        {
+          "name": "thread",
+          "note": "The VS Code comment thread. Walkthrough steps have none"
+        }
+      ]
+    },
+    {
+      "name": "SavedWalkthrough",
+      "path": "src/walkthroughs.ts",
+      "description": "A walkthrough file in .clairvoyant/walkthroughs/.",
+      "fields": [
+        {
+          "name": "diagram",
+          "note": "Only in files saved before there was a map"
+        }
+      ]
+    },
+    {
+      "name": "SavedStep",
+      "path": "src/walkthroughs.ts",
+      "description": "One step in a walkthrough file. Paths are relative to the workspace folder.",
+      "fields": [
+        {
+          "name": "anchor",
+          "note": "Text of the step's first line, used to follow code that moved"
+        },
+        {
+          "name": "focus",
+          "note": "Ids of boxes on the system map"
+        },
+        {
+          "name": "arrows",
+          "note": "Ids of arrows on the system map"
+        }
+      ]
+    },
+    {
+      "name": "SavedFlow",
+      "path": "src/flows.ts",
+      "description": "A data flow file in .clairvoyant/flows/: one schema and the flows it goes through."
+    },
+    {
+      "name": "ArchitectureSpec",
+      "path": "src/diagram.ts",
+      "description": "Machines, applications, processes and arrows. The system map is one of these, and so is the part of it a walkthrough shows.",
+      "fields": [
+        {
+          "name": "order",
+          "note": "Set on a part cut from the map, so its columns keep the map's order"
+        }
+      ]
+    },
+    {
+      "name": "PanelState",
+      "path": "src/panel.ts",
+      "description": "Everything the side panel shows for the current step. The extension sends all of it on every change."
+    },
+    {
+      "name": "MapState",
+      "path": "src/map-state.ts",
+      "description": "Everything the map tab shows: the drawing, its boxes and arrows, and the tours through them."
+    }
+  ],
+  "steps": [
+    {
+      "path": "src/bridge.ts",
+      "startLine": 1,
+      "endLine": 2,
+      "title": "Two halves",
+      "note": "Clairvoyant has **two halves**:\n\n1. **The bridge** (`dist/bridge.js`, this file) is a stdio MCP server that your agent's client starts. It knows nothing about VS Code.\n2. **The extension** (`src/extension.ts`) runs inside every VS Code window and does the drawing.\n\nThe agent calls a tool, and the bridge forwards the call over localhost HTTP to the right window.",
+      "color": "blue",
+      "anchor": "// stdio MCP server registered with Claude Code. It forwards each tool call to",
+      "focus": [
+        "agent",
+        "bridge",
+        "server"
+      ],
+      "arrows": [
+        "agent-model",
+        "tool-call",
+        "forward"
+      ]
+    },
+    {
+      "path": "src/bridge.ts",
+      "startLine": 223,
+      "endLine": 223,
+      "title": "The tool table",
+      "note": "`tools` is the whole public API. Each row is a name, a description the agent reads, and a zod schema.\n\nThe loop at the bottom of the file registers every row with the same handler, `call()`. `CLAIRVOYANT_TOOLS` can cut the list down to a few names.\n\n**Adding a tool means one row here and one handler in `extension.ts`.**",
+      "color": "blue",
+      "anchor": "const tools: [string, string, z.ZodRawShape][] = [",
+      "focus": [
+        "bridge"
+      ],
+      "arrows": [
+        "tool-call"
+      ]
+    },
+    {
+      "path": "src/registry.ts",
+      "startLine": 4,
+      "endLine": 14,
+      "title": "How the bridge finds windows",
+      "note": "Each window writes a `WindowEntry` to `~/.clairvoyant/windows/<pid>.json`: its port, a random token, its workspace folders and when it was last focused.\n\nThat folder is the whole discovery mechanism. There is no daemon.",
+      "color": "purple",
+      "anchor": "// Each VS Code window runs its own extension host, so each one serves its own",
+      "focus": [
+        "registry"
+      ],
+      "arrows": [
+        "register",
+        "find-windows"
+      ],
+      "schemas": [
+        "WindowEntry",
+        "CallRequest"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 230,
+      "endLine": 259,
+      "title": "Each window serves a port",
+      "note": "The extension listens on a **random port** (`listen(0)`) on `127.0.0.1`, with a new bearer token each time.\n\nAnything that isn't `POST /call` with that token gets a 404. A valid request looks up `handlers[tool]` and returns `{result}` or `{error}`.\n\n`writeRegistry`, just below, runs at startup, on focus and when the workspace folders change. The file mode is `0600`, so other users can't read the token.",
+      "color": "green",
+      "anchor": "function startServer(context: vscode.ExtensionContext) {",
+      "focus": [
+        "server"
+      ],
+      "arrows": [
+        "forward",
+        "register"
+      ],
+      "schemas": [
+        "CallRequest",
+        "WindowEntry"
+      ]
+    },
+    {
+      "path": "src/bridge.ts",
+      "startLine": 26,
+      "endLine": 54,
+      "title": "Routing a call",
+      "note": "The first rule that fits picks the window:\n\n1. **Pinned.** `CLAIRVOYANT_WINDOW` names one window. Headless Claude's bridge is pinned this way.\n2. **Id.** Thread and highlight ids look like `pid:n`, so a follow-up returns to the window that made them.\n3. **Path.** An absolute path goes to the window with the **deepest** open folder that contains it.\n4. **Focus.** Otherwise, the window you focused last.\n\n`liveWindows`, just above, deletes the entries of windows that have closed.",
+      "color": "yellow",
+      "anchor": "function pickWindow(args: Record<string, unknown>): WindowEntry {",
+      "focus": [
+        "bridge",
+        "registry"
+      ],
+      "arrows": [
+        "find-windows",
+        "forward"
+      ],
+      "schemas": [
+        "WindowEntry"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 77,
+      "endLine": 85,
+      "title": "What a window remembers",
+      "note": "A window's state is in memory, in module-level variables:\n\n- `highlights`: the coloured ranges\n- `threads`: every conversation\n- `waiters`: `wait_for_user` calls that are still open\n- `walkthrough`, below: the running tour, its place and its part of the map\n\nReloading the window clears all of it. Only what is saved in `.clairvoyant/` survives. `newId` puts the pid in front of every id, which is what makes routing by id work.",
+      "color": "purple",
+      "anchor": "let counter = 0",
+      "focus": [
+        "server"
+      ],
+      "schemas": [
+        "TrackedThread"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 298,
+      "endLine": 317,
+      "title": "Drawing on your code",
+      "note": "`render()` is the one place that paints highlights. It redraws every visible editor, grouped by colour because VS Code needs one decoration type per colour.\n\nThe first range of a highlight gets the inline `◀ note`, and every range gets the hover. It also runs when the visible editors change, so highlights come back when you reopen a file.",
+      "color": "green",
+      "anchor": "function render() {",
+      "focus": [
+        "editor",
+        "server"
+      ],
+      "arrows": [
+        "draw"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 347,
+      "endLine": 362,
+      "title": "Your comments",
+      "note": "A comment you send from the editor lands here. `onPanelAsk` does the same for the question box in the panel.\n\n- **An agent is waiting:** `addMessage` marks the conversation unread and wakes it.\n- **Nobody is waiting:** headless Claude answers in the same conversation.\n\nConversations are **not saved**. An improvement lasts only if it is written into the step with `update_step`.",
+      "color": "blue",
+      "anchor": "function onUserReply(reply: vscode.CommentReply) {",
+      "focus": [
+        "editor",
+        "server",
+        "panel"
+      ],
+      "arrows": [
+        "user-input",
+        "panel-state",
+        "ask"
+      ],
+      "schemas": [
+        "TrackedThread"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 1128,
+      "endLine": 1147,
+      "title": "An agent that is listening",
+      "note": "`wait_for_user` turns the display into a conversation.\n\nUnread replies come back right away. Otherwise the HTTP request is held open until you reply, **you move to another step**, or the timeout passes (240 seconds at most).\n\nIt does this by putting a `check` function in `waiters`, which `notify()` calls whenever something happens.",
+      "color": "blue",
+      "anchor": "wait_for_user(a) {",
+      "focus": [
+        "agent",
+        "server"
+      ],
+      "arrows": [
+        "tool-call",
+        "forward",
+        "panel-state",
+        "user-input"
+      ],
+      "schemas": [
+        "TrackedThread"
+      ]
+    },
+    {
+      "path": "src/ask.ts",
+      "startLine": 28,
+      "endLine": 48,
+      "title": "Headless Claude",
+      "note": "When no agent is listening, the extension runs `claude -p` in the project folder. `--tools` limits it to Read, Grep and Glob, so it can't edit or run anything.\n\nIt also gets a bridge of its own, with only `update_step` and pinned to this window. That lets it improve the step you asked about. Its text streams back into the conversation as it arrives.",
+      "color": "purple",
+      "anchor": "export function askClaude({ cwd, prompt, onText, tools }: AskOptions): Promise<string> {",
+      "focus": [
+        "headless",
+        "headless-bridge"
+      ],
+      "arrows": [
+        "ask",
+        "headless-model",
+        "headless-read",
+        "headless-call",
+        "headless-find",
+        "headless-forward"
+      ]
+    },
+    {
+      "path": "src/map-model.ts",
+      "startLine": 54,
+      "endLine": 83,
+      "title": "Cutting a tour out of the map",
+      "note": "`.clairvoyant/map.json` describes the whole system. Steps only name its boxes and arrows by id, and `subset` works out the part to draw:\n\n- every box a step focuses, and the boxes at the ends of every arrow it shows\n- the machine and application around each\n- the whole contents of a container that is named on its own\n\n`order` records where the map draws each box, so the cut-out keeps the map's left-to-right order. The diagram above is one.",
+      "color": "yellow",
+      "anchor": "// The part of a map some steps use: the boxes they focus, the arrows they",
+      "focus": [
+        "server",
+        "map"
+      ],
+      "arrows": [
+        "save-map"
+      ],
+      "schemas": [
+        "ArchitectureSpec"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 1149,
+      "endLine": 1171,
+      "title": "Starting a walkthrough",
+      "note": "In order:\n\n1. `merged` adds any diagram the agent sent to the map. It only adds what is missing.\n2. `checkDiagram` and `checkSchemas` reject ids the map or the schema list doesn't have. **Nothing is written before this.**\n3. The map is saved if it grew, then the walkthrough, without a diagram.\n4. `subset` cuts out the part to show, and the tour starts.\n\nThe result tells the agent what was added and which of its ids changed.",
+      "color": "green",
+      "anchor": "async start_walkthrough(a) {",
+      "focus": [
+        "server",
+        "tours",
+        "map"
+      ],
+      "arrows": [
+        "forward",
+        "save-tour",
+        "save-map"
+      ],
+      "schemas": [
+        "SavedWalkthrough",
+        "SavedStep"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 533,
+      "endLine": 566,
+      "title": "Showing a step",
+      "note": "The panel opens first, because opening it the first time takes focus. Then the file opens, so you end up in the editor.\n\nNext come folding, the `'walkthrough'` highlight and, on your first visit, a conversation that starts with the step's note. `notify()` at the end tells a listening agent that you moved.",
+      "color": "green",
+      "anchor": "async function showStep(index: number) {",
+      "focus": [
+        "server",
+        "editor",
+        "panel"
+      ],
+      "arrows": [
+        "draw",
+        "panel-state"
+      ]
+    },
+    {
+      "path": "src/walkthroughs.ts",
+      "startLine": 197,
+      "endLine": 210,
+      "title": "Following code that moves",
+      "note": "Each saved step keeps the text of its first line as an **anchor**. `relocate` searches outward from the saved line until it finds that text.\n\nIf the text is gone, the step is marked `stale` and the panel warns you that the lines may be wrong.",
+      "color": "yellow",
+      "anchor": "// Moves a step to where its anchor line is now. Returns stale when the anchor",
+      "focus": [
+        "tours",
+        "code"
+      ],
+      "arrows": [
+        "save-tour",
+        "read-code"
+      ],
+      "schemas": [
+        "SavedStep",
+        "SavedWalkthrough"
+      ]
+    },
+    {
+      "path": "src/schemas.ts",
+      "startLine": 4,
+      "endLine": 8,
+      "title": "Schemas come from the code",
+      "note": "A walkthrough lists data shapes by name and file. `resolve`, below, finds each definition with the language server, or with a text search if that fails, and reads the fields **fresh each time**, so the list can't go stale.\n\nThe results are the cards under a step, the hover cards anywhere in code, and the folds around definitions a step isn't about (`foldAround`).",
+      "color": "purple",
+      "anchor": "// Schemas are the data shapes a walkthrough talks about. A walkthrough lists",
+      "focus": [
+        "server",
+        "code",
+        "editor"
+      ],
+      "arrows": [
+        "read-code",
+        "draw"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 678,
+      "endLine": 698,
+      "title": "Data flows",
+      "note": "A data flow follows one schema: its lifecycle, then each way it is read or changed. Each schema has one file in `.clairvoyant/flows/`.\n\n`playFlow` turns one of those flows into an ordinary walkthrough, so it reuses the same steps, panel and question box. `flowDiagram` adds the step numbers to the arrows and boxes, and each verb has its own highlight colour.",
+      "color": "blue",
+      "anchor": "async function playFlow(part: number, index = 0) {",
+      "focus": [
+        "flows",
+        "server"
+      ],
+      "arrows": [
+        "save-flow",
+        "save-map"
+      ],
+      "schemas": [
+        "SavedFlow"
+      ]
+    },
+    {
+      "path": "src/panel.ts",
+      "startLine": 169,
+      "endLine": 188,
+      "title": "This panel",
+      "note": "The panel is a webview in the secondary side bar. The extension pushes its **full state** on every change, and the page sends back events such as `go`, `ask` and `play`.\n\nMarkdown renders asynchronously, so `seq` stops a slow older update from landing after a newer one. `webview/diagram.ts` draws the diagram with Excalidraw, outlines the focused boxes and zooms to them.",
+      "color": "green",
+      "anchor": "private async post() {",
+      "focus": [
+        "panel"
+      ],
+      "arrows": [
+        "panel-state"
+      ],
+      "schemas": [
+        "PanelState"
+      ]
+    },
+    {
+      "path": "src/webview/map.ts",
+      "startLine": 47,
+      "endLine": 70,
+      "title": "The system map tab",
+      "note": "The map icon at the top of this panel opens the whole map in an editor tab. `view()` decides what is lit:\n\n- **Nothing selected:** every box and arrow\n- **A box:** it and what it connects to\n- **A tour:** its path, and one step of it while you hover or play\n\nTours are read from the saved files, so clicking a box lists every walkthrough and data flow that goes through it.",
+      "color": "blue",
+      "anchor": "// The boxes to outline, the arrows to draw, and the boxes to leave unfaded.",
+      "focus": [
+        "map-tab",
+        "server"
+      ],
+      "arrows": [
+        "map-state",
+        "save-map",
+        "save-tour",
+        "save-flow"
+      ],
+      "schemas": [
+        "MapState"
+      ]
+    },
+    {
+      "path": "src/extension.ts",
+      "startLine": 820,
+      "endLine": 835,
+      "title": "When the map changes",
+      "note": "`update_map` writes `map.json`, and a file watcher calls `refreshMap`. That also covers edits by hand and a `git pull`.\n\nThe map tab reloads, and a running tour is cut out of the new map again. A map that can't be read right now leaves the drawing as it is.\n\nThat's the whole system. Ask about any of it below.",
+      "color": "yellow",
+      "anchor": "async function refreshMap() {",
+      "focus": [
+        "map",
+        "server",
+        "map-tab",
+        "panel"
+      ],
+      "arrows": [
+        "save-map",
+        "map-state",
+        "panel-state"
+      ]
+    }
+  ]
+}

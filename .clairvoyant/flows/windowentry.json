@@ -1,0 +1,165 @@
+{
+  "schema": "WindowEntry",
+  "path": "src/registry.ts",
+  "description": "How the MCP bridge finds a VS Code window and calls it.",
+  "example": "{\n  \"pid\": 48213,\n  \"port\": 61877,\n  \"token\": \"9f2c41…\",\n  \"folders\": [\"/Users/me/app\"],\n  \"focusedAt\": 1795568745000\n}",
+  "updatedAt": "2026-11-24T00:00:00.000Z",
+  "flows": [
+    {
+      "title": "Lifecycle",
+      "kind": "lifecycle",
+      "description": "One entry per VS Code window, from the moment its server starts until the window closes.",
+      "steps": [
+        {
+          "verb": "create",
+          "title": "Built when the window's server starts listening",
+          "actor": "Extension host · startServer",
+          "note": "Each window builds one entry once its HTTP server has a port. `folders` and `focusedAt` start empty.",
+          "path": "src/extension.ts",
+          "startLine": 223,
+          "endLine": 228,
+          "anchor": "server.listen(0, '127.0.0.1', () => {",
+          "focus": [
+            "server"
+          ],
+          "fields": [
+            "pid",
+            "port",
+            "token"
+          ]
+        },
+        {
+          "verb": "store",
+          "title": "Written to a file named after the pid",
+          "actor": "Extension host · writeRegistry",
+          "note": "One file per window, readable only by the user because it holds the token.",
+          "path": "src/extension.ts",
+          "startLine": 236,
+          "endLine": 237,
+          "anchor": "fs.mkdirSync(REGISTRY_DIR, { recursive: true })",
+          "focus": [
+            "server",
+            "registry"
+          ],
+          "arrows": [
+            "register"
+          ],
+          "fields": [
+            "pid"
+          ]
+        },
+        {
+          "verb": "delete",
+          "title": "File removed when the window closes",
+          "actor": "Extension host · deactivate",
+          "note": "The bridge stops routing calls to this window.",
+          "path": "src/extension.ts",
+          "startLine": 197,
+          "endLine": 199,
+          "anchor": "export function deactivate() {",
+          "focus": [
+            "server",
+            "registry"
+          ],
+          "arrows": [
+            "register"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Refreshed on focus",
+      "kind": "change",
+      "description": "Runs when the window gains focus or its folders change.",
+      "steps": [
+        {
+          "verb": "change",
+          "title": "Rewritten on every focus change",
+          "actor": "Extension host · writeRegistry",
+          "note": "Sets `folders` from the open workspace folders and `focusedAt` when the window has focus, then writes the file again.",
+          "path": "src/extension.ts",
+          "startLine": 234,
+          "endLine": 235,
+          "anchor": "entry.folders = (vscode.workspace.workspaceFolders ?? []).map((f) => f.uri.fsPath)",
+          "focus": [
+            "server",
+            "registry"
+          ],
+          "arrows": [
+            "register"
+          ],
+          "fields": [
+            "folders",
+            "focusedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Routing a tool call",
+      "kind": "read",
+      "description": "Runs in the MCP bridge on every tool call from an agent.",
+      "steps": [
+        {
+          "verb": "read",
+          "title": "All files read on each tool call",
+          "actor": "MCP bridge · liveWindows",
+          "note": "Parses every file in the folder and uses `pid` to drop the entries whose window has closed.",
+          "path": "src/bridge.ts",
+          "startLine": 13,
+          "endLine": 22,
+          "anchor": "for (const name of fs.readdirSync(REGISTRY_DIR)) {",
+          "focus": [
+            "bridge",
+            "registry"
+          ],
+          "arrows": [
+            "find-windows"
+          ],
+          "fields": [
+            "pid"
+          ]
+        },
+        {
+          "verb": "read",
+          "title": "One window picked for the call",
+          "actor": "MCP bridge · pickWindow",
+          "note": "By `pid` when an id names a window, by the longest matching entry in `folders` when the call has a path, otherwise by the newest `focusedAt`.",
+          "path": "src/bridge.ts",
+          "startLine": 38,
+          "endLine": 53,
+          "anchor": "const id = (args.threadId ?? args.highlightId) as string | undefined",
+          "focus": [
+            "bridge"
+          ],
+          "fields": [
+            "pid",
+            "folders",
+            "focusedAt"
+          ]
+        },
+        {
+          "verb": "read",
+          "title": "Tool call posted to the window",
+          "actor": "MCP bridge · call",
+          "note": "Posts to `port` with `token` as the bearer token.",
+          "path": "src/bridge.ts",
+          "startLine": 58,
+          "endLine": 66,
+          "anchor": "const w = pickWindow(args)",
+          "focus": [
+            "bridge",
+            "server"
+          ],
+          "arrows": [
+            "forward"
+          ],
+          "fields": [
+            "port",
+            "token"
+          ]
+        }
+      ]
+    }
+  ]
+}
